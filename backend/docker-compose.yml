@@ -1,0 +1,23 @@
+# PostgreSQL for Echoes of Tomorrow.
+# Host port 5434 (not 5432/5433) so it can run alongside other PostgreSQL
+# servers on this PC. Something else already uses 5433 here.
+services:
+  db:
+    image: postgres:16
+    container_name: echoes-db
+    environment:
+      POSTGRES_USER: echoes
+      POSTGRES_PASSWORD: echoes
+      POSTGRES_DB: echoes
+    ports:
+      - "5434:5432"
+    volumes:
+      - echoes_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U echoes -d echoes"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  echoes_pgdata:
