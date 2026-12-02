@@ -15,6 +15,8 @@ server validates them, applies them, records history and replies.
 | 5 | Time passes: daily water, food, river and stage simulation; turning-point memories | [docs/STAGE_5.md](docs/STAGE_5.md) |
 | 6 | Accounts and roles: JWT login, ownership, facilitator role, Legacy record | [docs/STAGE_6.md](docs/STAGE_6.md) |
 | 7 | The Godot client begins (`../client`); `GET /colonies`; legacy ids | [docs/STAGE_7.md](docs/STAGE_7.md) |
+| 8 | Client: voting, community projects, repair, causal archive, drawn map | [docs/STAGE_8.md](docs/STAGE_8.md) |
+| 9 | Playtest readiness: IWER metrics, telemetry, MARA intro, exports, LAN, Windows build | [docs/STAGE_9.md](docs/STAGE_9.md) · [docs/PLAYTEST.md](docs/PLAYTEST.md) |
 
 ## Quick start (PowerShell, from this folder)
 

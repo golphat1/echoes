@@ -110,6 +110,17 @@ func command(character_id: String, action: Dictionary) -> Dictionary:
 	return r
 
 
+func track(event_type: String, data: Dictionary = {}) -> void:
+	## Report an engagement event for playtest metrics (Stage 9).
+	## Call WITHOUT await: it runs in the background, and a failure is ignored,
+	## because measurement must never get in the player's way.
+	var body := {"event_type": event_type, "data": data}
+	var character_id := Session.character_id()
+	if character_id != "":
+		body["character_id"] = character_id
+	await post_json("/telemetry", body)
+
+
 static func new_uuid() -> String:
 	## A random version-4 UUID, e.g. "3f2a9c1e-5b7d-4e8a-9c21-7d4e5f6a8b90".
 	var b := Crypto.new().generate_random_bytes(16)

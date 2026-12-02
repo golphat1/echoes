@@ -13,6 +13,7 @@ from app.api import (
     routes_commands,
     routes_dev,
     routes_memory,
+    routes_playtest,
     routes_society,
     routes_time,
     routes_world,
@@ -48,6 +49,7 @@ def create_app() -> FastAPI:
     app.include_router(routes_charters.router)
     app.include_router(routes_society.router)
     app.include_router(routes_time.router)
+    app.include_router(routes_playtest.router)
     if settings.enable_dev_routes:
         app.include_router(routes_dev.router)
 

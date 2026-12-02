@@ -6,6 +6,8 @@ var account: Dictionary = {}     # from GET /auth/me
 var colony: Dictionary = {}      # from GET /colonies
 var charter_id: String = ""      # the colony's open Charter
 var character: Dictionary = {}   # the player's character in that Charter
+var votes: Dictionary = {}       # charter_id -> option this client voted for (display only)
+var intro_seen: Dictionary = {}  # character_id -> true once MARA's intro was shown this run
 
 
 func is_facilitator() -> bool:
@@ -25,4 +27,6 @@ func clear() -> void:
 	colony = {}
 	charter_id = ""
 	character = {}
+	votes = {}
+	intro_seen = {}
 	Api.token = ""

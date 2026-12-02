@@ -10,6 +10,7 @@ from app.models.inheritance import CharterSnapshot, InheritedCondition
 from app.models.memory import MemoryLink, MemorySeed
 from app.models.society import Decision, Mission, Project, ProjectContribution, Vote
 from app.models.structure import Structure
+from app.models.telemetry import TelemetryEvent
 from app.models.world import Charter, Colony, World
 
 __all__ = [
@@ -31,4 +32,5 @@ __all__ = [
     "Project",
     "ProjectContribution",
     "Mission",
+    "TelemetryEvent",
 ]
