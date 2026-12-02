@@ -5,6 +5,7 @@ alembic>=1.13
 psycopg[binary]>=3.1
 pydantic>=2.7,<3
 pydantic-settings>=2.3
+PyJWT>=2.8
 
 # testing
 pytest>=8.0

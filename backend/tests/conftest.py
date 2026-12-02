@@ -15,6 +15,7 @@ from sqlalchemy.pool import StaticPool
 from app.core.database import get_db
 from app.main import app
 from app.models import Base
+from app.services import account_service
 
 
 @pytest.fixture()
@@ -43,9 +44,39 @@ def client(session_factory):
             db.close()
 
     app.dependency_overrides[get_db] = override_get_db
+
+    # Stage 6: every request is logged in as a facilitator by default, so the
+    # Stage 1-5 tests keep working unchanged (facilitators may seal, close
+    # votes, advance time and run several characters per Charter).
+    # Tests about permissions pass their own headers (see `player` below).
+    with session_factory() as db:
+        facilitator = account_service.register(db, "facilitator", "facilitator-pass", role="facilitator")
+        token = account_service.issue_token(facilitator)
+
     with TestClient(app) as test_client:
+        test_client.headers["Authorization"] = f"Bearer {token}"
         yield test_client
     app.dependency_overrides.clear()
+
+
+ANONYMOUS = {"Authorization": ""}
+
+
+@pytest.fixture()
+def player(client):
+    """Register and log in a player through the real API.
+
+    headers = player("amani")  ->  {"Authorization": "Bearer ..."}
+    """
+
+    def _player(username: str, password: str = "a-good-password") -> dict:
+        assert client.post("/auth/register", json={"username": username, "password": password},
+                           headers=ANONYMOUS).status_code == 201
+        response = client.post("/auth/login", json={"username": username, "password": password}, headers=ANONYMOUS)
+        assert response.status_code == 200
+        return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+    return _player
 
 
 @pytest.fixture()

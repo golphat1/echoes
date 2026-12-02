@@ -8,8 +8,9 @@ one model to the union.
 import uuid
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.memory import MemorySeedBrief
 from app.schemas.world import ColonyState
 
 
@@ -23,7 +24,45 @@ class BuildAction(BaseModel):
     structure: str = Field(examples=["well"])
 
 
-Action = Annotated[GatherAction | BuildAction, Field(discriminator="type")]
+# --- Stage 4 ---------------------------------------------------------------
+
+
+class VoteAction(BaseModel):
+    type: Literal["vote"]
+    decision: str = Field(examples=["water_policy"])
+    option: str = Field(examples=["conserve"])
+
+
+class StartProjectAction(BaseModel):
+    type: Literal["start_project"]
+    structure: str = Field(examples=["pump_house"])
+
+
+class ContributeAction(BaseModel):
+    type: Literal["contribute"]
+    project_id: uuid.UUID
+    resource: str = Field(examples=["stone"])
+    amount: int = Field(gt=0, le=1000, examples=[5])
+
+
+class RepairAction(BaseModel):
+    type: Literal["repair"]
+    structure_id: uuid.UUID
+
+
+Action = Annotated[
+    GatherAction | BuildAction | VoteAction | StartProjectAction | ContributeAction | RepairAction,
+    Field(discriminator="type"),
+]
+
+
+class MissionBrief(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    mission_type: str
+    title: str
+    status: str
 
 
 class CommandRequest(BaseModel):
@@ -41,3 +80,7 @@ class CommandResult(BaseModel):
     effects: dict
     inventory: dict[str, int]
     colony: ColonyState
+    # Memory Seeds the Witness recorded from this command (often empty).
+    memories: list[MemorySeedBrief] = []
+    # Inherited missions this command completed (Stage 4).
+    missions_completed: list[MissionBrief] = []

@@ -1,6 +1,5 @@
 # PostgreSQL for Echoes of Tomorrow.
-# Host port 5434 (not 5432/5433) so it can run alongside other PostgreSQL
-# servers on this PC. Something else already uses 5433 here.
+# Host port 5434 (not 5432/5433): other PostgreSQL servers already use those on this PC.
 services:
   db:
     image: postgres:16

@@ -17,6 +17,12 @@ class Character(IdMixin, Base):
     charter_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("charters.id"), nullable=False)
     name: Mapped[str] = mapped_column(String(40), nullable=False)
     background: Mapped[str] = mapped_column(String(20), nullable=False)
+    # Stage 3: a settler may descend from a character of a sealed Charter
+    # in the same colony, so returning players continue their family line.
+    ancestor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("characters.id"), nullable=True)
+    # Stage 6: the account that plays this character. Nullable only because
+    # characters created before Stage 6 have no account.
+    account_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("accounts.id"), nullable=True, index=True)
 
     charter: Mapped[Charter] = relationship()
     inventory: Mapped[list["InventoryItem"]] = relationship(

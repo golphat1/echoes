@@ -32,7 +32,9 @@ class Colony(IdMixin, Base):
     stage: Mapped[str] = mapped_column(String(20), default="shelter", nullable=False)
     water_supply: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
     water_demand: Mapped[int] = mapped_column(Integer, default=45, nullable=False)
-    water_storage: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    water_storage: Mapped[int] = mapped_column(Integer, default=0, nullable=False)  # capacity (Cisterns)
+    water_stored: Mapped[int] = mapped_column(Integer, default=0, nullable=False)   # Stage 5: water held
+    water_secure_days: Mapped[int] = mapped_column(Integer, default=0, nullable=False)  # Stage 5: streak
     food_stock: Mapped[int] = mapped_column(Integer, default=60, nullable=False)
     food_production: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     river_health: Mapped[int] = mapped_column(Integer, default=70, nullable=False)
